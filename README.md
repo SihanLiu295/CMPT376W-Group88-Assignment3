@@ -1,8 +1,8 @@
 # LogLens - v1.0
 
-##Overview
+## Overview
 
-LogLens is a local Python command-line tool for counting records in CSV log files.It allows users to count all records or filter records by log level. This 
+LogLens is a local Python command-line tool for counting records in CSV log files.It allows users to count all records or filter records by log level. This guide is intended for undergraduates computing students and new technical interns who are familiar with basic CSV files and terminal operations but are new to LogLens.LogLens reports record counts.It does not repair log files or diagnose system failures.
 
 ## Requirements and things
 
