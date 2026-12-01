@@ -4,26 +4,98 @@
 
 LogLens is a local Python command-line tool for counting records in CSV log files.It allows users to count all records or filter records by log level. This guide is intended for undergraduates computing students and new technical interns who are familiar with basic CSV files and terminal operations but are new to LogLens.LogLens reports record counts.It does not repair log files or diagnose system failures.
 
-## Requirements and things
+## Requirements
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+Before using LogLens,make sure you have:
+- Python 3.10 or newer
+- Access to a terminal or command prompt.
+- A CSV file that meets the input requirements described below.
+
+LogLens uses only the Python standard library. No `pip install` commands or third-party dependencies are required.
 
 ## Get started
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+1. Download the project files from Github.
+2. Install the program using `pip install log-lens`.
+3. Launch the program by running `loglens`.
+4. If you encounter installation issues, refer to `docs/INSTALL.md` for troubleshooting instructions.
 
-## Using the program
+If your Python launcher is `python 3` or `py` ,replace `python` with the appropriate command.
 
-Run the following command after you have found the correct folder:
+For additional setup guidance , see the [LogLens Installation Guide](docs/INSTALL.md).
 
-`loglens --input mylog.csv --severity error`
-
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
 
 ## Input format
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+Loglens accepts log data in CSV file with the following column headers:
+| Column | Description |
+| --- | --- |
+| `timestamp` | The time of the log event. |
+| `level` | The log level of the record. |
+| `message` | The message associated with the event. |
 
-## Questions
+It expects CSV column headers named exactly `timestamp` , `level` and `message`
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+Accepted log levels are :
+- `INFO`
+- `WARN`
+- `ERROR`
+
+
+## Usage and Examples
+
+Run the following commands from the repository root, where `loglens.py` is located.
+
+### Command-line arguments
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `--file` | Yes | Specifies the input CSV file. |
+| `--level` | No | Filters records by `INFO`, `WARN`, or `ERROR`. |
+
+If `--level` is omitted, LogLens counts all records.
+
+### Example 1: Count ERROR records
+
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected output:
+
+```text
+Records matching ERROR: 2
+```
+
+### Example 2: Count all records
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+### View available options
+
+To display the available command-line options, run:
+
+```bash
+python loglens.py --help
+```
+
+Depending on your system, you may need to use `python3` or `py` instead of `python`.
+
+
+
+## Support and Issue Reporting
+
+If you encounter an issue, contact the developers or report it through GitHub Issues.
+
+When reporting an issue, include a clear description of the problem, the command used, and any relevant
+error messages.
+
+Do not share private or sensitive log data publicly.Provide a minimal, sanitized example instead.
