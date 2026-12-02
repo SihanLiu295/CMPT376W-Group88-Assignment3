@@ -93,7 +93,15 @@ Depending on your system, you may need to use `python3` or `py` instead of `pyth
 
 ## Support and Issue Reporting
 
-If you encounter an issue, contact the developers or report it through GitHub Issues.
+If you encounter an issue, first check the following:
+| Problem | Suggested action |
+| --- | --- |
+| Python is unavailable or outdated | Verify that Python 3.10 or newer is available. Try `python3` or `py` if necessary. |
+| File not found | Check the working directory and the path provided with ` --file ` .|
+| Invalid CSV format | Verify that the required column headers are present. |
+| Invalid log level | Use `INFO`,`WARN`,or `ERROR` in uppercase .|
+
+If the problem still exist ,Report it through Github Issues.
 
 When reporting an issue, include a clear description of the problem, the command used, and any relevant
 error messages.
