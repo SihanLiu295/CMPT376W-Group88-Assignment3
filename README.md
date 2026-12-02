@@ -15,11 +15,14 @@ LogLens uses only the Python standard library. No `pip install` commands or thir
 
 ## Get started
 
-1. Download the project files from Github.
-2. Install the program using `pip install log-lens`.
-3. Launch the program by running `loglens`.
-4. If you encounter installation issues, refer to `docs/INSTALL.md` for troubleshooting instructions.
-
+1. Download the project files from Github by selecting **Code > Download ZIP**.
+2. Extract the downloaded ZIP file.
+3. Open a terminal and navigate to the repository root, where `log lens.py` is located.
+4. Running
+   ```bash
+   python loglens.py --help
+   ```
+   to verify that LogLens is ready to use.
 If your Python launcher is `python 3` or `py` ,replace `python` with the appropriate command.
 
 For additional setup guidance , see the [LogLens Installation Guide](docs/INSTALL.md).
@@ -99,7 +102,7 @@ If you encounter an issue, first check the following:
 | Python is unavailable or outdated | Verify that Python 3.10 or newer is available. Try `python3` or `py` if necessary. |
 | File not found | Check the working directory and the path provided with ` --file ` .|
 | Invalid CSV format | Verify that the required column headers are present. |
-| Invalid log level | Use `INFO`,`WARN`,or `ERROR` in uppercase .|
+| Invalid log level | Use `INFO`,`WARN`,or `ERROR` in uppercase.|
 
 If the problem still exist ,Report it through Github Issues.
 
