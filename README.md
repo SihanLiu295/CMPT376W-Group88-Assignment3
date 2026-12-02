@@ -43,7 +43,7 @@ Accepted log levels are :
 - `INFO`
 - `WARN`
 - `ERROR`
-
+Log levels must be written in uppercase.
 
 ## Usage and Examples
 
@@ -69,7 +69,7 @@ Expected output:
 ```text
 Records matching ERROR: 2
 ```
-
+This result indicates that the sample file contains two records with the `Error` log level.
 ### Example 2: Count all records
 
 ```bash
@@ -81,6 +81,8 @@ Expected output:
 ```text
 Records matching ALL: 6
 ```
+
+This result indicates that the sample file contains six log records in total
 
 ### View available options
 
@@ -109,4 +111,4 @@ If the problem still exist ,Report it through Github Issues.
 When reporting an issue, include a clear description of the problem, the command used, and any relevant
 error messages.
 
-Do not share private or sensitive log data publicly.Provide a minimal, sanitized example instead.
+**Privacy reminder:** Do not share private or sensitive log data publicly.Provide a minimal, sanitized example instead.
