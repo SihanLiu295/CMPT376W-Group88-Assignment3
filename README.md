@@ -15,7 +15,7 @@ LogLens uses only the Python standard library. No `pip install` commands or thir
 
 ## Get started
 
-1. Download the project files from Github by selecting **Code > Download ZIP**.
+1. Download the project files from GitHub by selecting **Code > Download ZIP**.
 2. Extract the downloaded ZIP file.
 3. Open a terminal and navigate to the repository root, where `loglens.py` is located.
 4. Running
@@ -30,7 +30,7 @@ For additional setup guidance , see the [LogLens Installation Guide](docs/INSTAL
 
 ## Input format
 
-Loglens accepts log data in CSV file with the following column headers:
+LogLens accepts log data in CSV file with the following column headers:
 | Column | Description |
 | --- | --- |
 | `timestamp` | The time of the log event. |
@@ -69,7 +69,7 @@ Expected output:
 ```text
 Records matching ERROR: 2
 ```
-This result indicates that the sample file contains two records with the `Error` log level.
+This result indicates that the sample file contains two records with the `ERROR` log level.
 ### Example 2: Count all records
 
 ```bash
@@ -106,7 +106,7 @@ If you encounter an issue, first check the following:
 | Invalid CSV format | Verify that the required column headers are present. |
 | Invalid log level | Use `INFO`,`WARN`,or `ERROR` in uppercase.|
 
-If the problem still exist ,Report it through Github Issues.
+If the problem persists , report it through Github Issues.
 
 When reporting an issue, include a clear description of the problem, the command used, and any relevant
 error messages.
