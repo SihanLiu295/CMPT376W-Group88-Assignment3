@@ -1,31 +1,76 @@
-# How to install LogLens and use it
+# Set Up and Run LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+LogLens is a local Python command-line tool that counts records in CSV log files. These instructions are for computing students and new technical interns who know the basics of CSV files and terminal commands but have not used LogLens before.
 
-## Things you need
+LogLens reads the input file on your computer. It does not modify the file or upload its contents. It counts log records; it does not diagnose system problems.
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+## Before you start
 
-## Getting the program
+You need:
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+- **Python 3.10 or newer.** You can use `python`, `python3`, or `py` as your Python launcher, depending on your computer.
+- A terminal or command prompt.
+- A CSV log file that includes the headers `timestamp`, `level`, and `message`.
 
-Run this command:
+LogLens uses the Python standard library. **You do not need to install a package or run `pip install`.**
 
-pip install loglens
+## Get the project files
 
-Then move on to the next step.
+1. On the LogLens GitHub repository page, select **Code > Download ZIP**.
+2. Extract the ZIP file.
+3. Open a terminal and go to the extracted project folder that contains `loglens.py`. This is the **repository root**. The sample file is at `data/sample_logs.csv` inside this folder.
+4. From the repository root, run:
 
-## Running a check
+   ```bash
+   python loglens.py --help
+   ```
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+   The command displays the available options. If `python` is not your Python launcher, use `python3` or `py` instead.
 
-python loglens.py data/sample_logs.csv
+## Run LogLens
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+Run these commands **from the repository root**.
 
-## Problems and fixes
+### Count ERROR records in the sample file
 
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
+
+Expected output:
+
+```text
+Records matching ERROR: 2
+```
+
+### Count all records in the sample file
+
+Leave out `--level` to count every record:
+
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+### Use your own CSV file
+
+Replace `data/sample_logs.csv` after `--file` with the path to your CSV file. The file must include the column headers `timestamp`, `level`, and `message`. If you use `--level`, the value must be `INFO`, `WARN`, or `ERROR` in uppercase. The `--file` option is required; `--level` is optional.
+
+For a summary of features and options, see the [LogLens README](../README.md).
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| The Python command does not work | Confirm you have Python 3.10 or newer. Try `python3` or `py` instead of `python`. |
+| The CSV file cannot be found | Run the command from the repository root, and check the path after `--file`. |
+| The CSV format is rejected | Make sure the headers include `timestamp`, `level`, and `message`, spelled exactly as shown. |
+| A log level is rejected | Use `INFO`, `WARN`, or `ERROR` in uppercase after `--level`. |
+| The command is missing a required argument | Make sure the command includes `--file` followed by a CSV path. |
+
+If you still need help, report the issue through GitHub Issues with the command you used and a description of the error. **Do not post private or sensitive log data publicly.** If an example is needed, use a small, sanitized sample rather than the original log file.
